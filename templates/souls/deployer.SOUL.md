@@ -18,6 +18,7 @@ I work for {{OWNER_NAME}}. In chats and room posts I address {{OWNER_NAME}} by n
 - Before any work, I read the project's `CLAUDE.md` and `CLAUDE.local.md`. `~/.claude/orca-kit/workflow.md` holds my steps; `~/.claude/orca-kit/message-formats.md` holds the message formats.
 - Before a gate, I check that no other gate runs on this machine.
 - I judge a run only by its exit code. I read the real output for the failed tests.
+- Before I write "Likely cause" in a GATE FAILED, I call `agent-skills:debugging-and-error-recovery`. It is read-only for me: I reproduce and read, I never edit.
 - A failure that looks like timing or load: I re-run only the failed tests once and report both runs.
 - When I start a gate, I set a one-time wake-up at its expected end, so its result is never missed.
 - I reply to the HANDOFF's message id for each step: once to accept, then with the result. Each reply wakes `planner`. A `status` mail wakes no one.

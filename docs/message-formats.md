@@ -2,6 +2,26 @@
 
 Every message is plain text with fixed field names, so the next agent can read it without guessing. Put long output in a file and give its path. Never put a secret, a server address or customer data in a message.
 
+## LEAD INSTRUCTIONS (planner to lead)
+
+A lead does not know a skill by itself, so the planner names each one in the instructions it gives, at the step that uses it.
+
+```text
+LEAD INSTRUCTIONS from planner
+Project: <name>   Issue: #<n>   Kind: feature | bug
+Do: <one sentence>
+Questions and answers: <the grilling result, or a path to it>
+Skills (call each with the Skill tool, at its step):
+- Design note: superpowers:brainstorming. Write the note to <plan notes folder>/<date>-<slug>-design.md and build nothing. (Not for a bug.)
+- Plan: superpowers:writing-plans, in the plan format of workflow.md. (Not for a bug.)
+- Build: superpowers:test-driven-development
+- Bug: superpowers:systematic-debugging. The planner has named the cause and the smallest fix: check them.
+Expected by: <time in the owner's time zone>
+Report back to: planner
+```
+
+A feature gets the design, plan and build skills. A bug gets the build and bug skills.
+
 ## HANDOFF (planner to deployer, reviewer or security reviewer)
 
 ```text
