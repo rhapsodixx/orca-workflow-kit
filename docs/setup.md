@@ -17,7 +17,7 @@ Checked with Orca CLI 1.4.326 on macOS. App menu names may differ in other versi
 
 5. **Skills.** The full list, with roles and steps, is in `docs/skills.md`. Install them on every machine where a lead runs, and on the main machine.
    - Needed, Orca's own: `orca skills install --skill orca-cli --skill orchestration`
-   - Optional, as Claude Code plugins. `superpowers` and `mattpocock-skills` come from Anthropic's official marketplace, which Claude Code adds in its first interactive session (on a machine without one, run `claude plugin marketplace add anthropics/claude-plugins-official` first):
+   - Recommended, as Claude Code plugins. `superpowers` and `mattpocock-skills` come from Anthropic's official marketplace, which Claude Code adds in its first interactive session (on a machine without one, run `claude plugin marketplace add anthropics/claude-plugins-official` first):
 
      ```sh
      claude plugin install superpowers@claude-plugins-official
