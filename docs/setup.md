@@ -15,11 +15,20 @@ Checked with Orca CLI 1.4.326 on macOS. App menu names may differ in other versi
    cp templates/CLAUDE.local.template.md ~/.claude/orca-kit/
    ```
 
-5. **Skills.** Required: `orca skills install --skill orca-cli --skill orchestration`. Optional (the workflow names them, but works without them):
-   - `grilling` and `domain-modeling` from [mattpocock/skills](https://github.com/mattpocock/skills), also listed in Claude Code's official plugin marketplace as `mattpocock-skills`;
-   - `debugging-and-error-recovery` from [addyosmani/agent-skills](https://github.com/addyosmani/agent-skills).
+5. **Skills.** The full list, with roles and steps, is in `docs/skills.md`. Install them on every machine where a lead runs, and on the main machine.
+   - Needed, Orca's own: `orca skills install --skill orca-cli --skill orchestration`
+   - Optional, as Claude Code plugins. `superpowers` and `mattpocock-skills` come from Anthropic's official marketplace, which Claude Code adds in its first interactive session (on a machine without one, run `claude plugin marketplace add anthropics/claude-plugins-official` first):
 
-   Install them as Claude Code plugins, as each repo's README says.
+     ```sh
+     claude plugin install superpowers@claude-plugins-official
+     claude plugin install mattpocock-skills@claude-plugins-official
+     claude plugin marketplace add addyosmani/agent-skills
+     claude plugin install agent-skills@addy-agent-skills
+     ```
+
+   Check with `claude plugin list`. Sources: [obra/superpowers](https://github.com/obra/superpowers), [mattpocock/skills](https://github.com/mattpocock/skills), [addyosmani/agent-skills](https://github.com/addyosmani/agent-skills). Claude Code's [plugin guide](https://code.claude.com/docs/en/discover-plugins) has the rest.
+
+   **Trust.** A skill is text that steers an agent, so read it before you install it, and pin or review updates: turn off auto-update for the marketplace in `/plugin`, and run `claude plugin update <plugin>@<marketplace>` only after you read what changed.
 
 6. **Bots.** Create `planner`, `deployer` and `security` in the Orca app, on this machine. (An agent can also propose one with `orca bot create --offer --name planner --purpose "<one sentence>"`; it exists only after you accept the card.) Orca makes `~/.orca/bots/<name>/` with its own `bot.json`, `AGENTS.md`, `CLAUDE.md` and a starter `SOUL.md`. Keep the first three. Check each bot's folder name with `ls ~/.orca/bots` (it can differ from the name) and use that folder below. Pick each bot's agent and model: `orca bot set --bot planner --agent claude --model <model id>`. A `reviewer` bot is optional; by default the planner starts a review worker.
 7. **Souls and memory.** For each bot (template names: `planner`, `deployer`, `security`, `reviewer`). This replaces Orca's starter `SOUL.md`:

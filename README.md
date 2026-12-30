@@ -95,9 +95,10 @@ Bugs skip the design note. The planner names the cause and the smallest fix, the
 | `README.md`                          | This page                                                                                                      |
 | `docs/workflow.md`                   | The steps for each agent, the go rule, durability, machines, the room, cleanup, Orca settings, the plan format |
 | `docs/rules.md`                      | Every rule with the reason for it                                                                              |
-| `docs/message-formats.md`            | HANDOFF, DONE, GATE FAILED, DEPLOYED, REVIEW and SECURITY REVIEW                                               |
+| `docs/message-formats.md`            | LEAD INSTRUCTIONS, HANDOFF, DONE, GATE FAILED, DEPLOYED, REVIEW and SECURITY REVIEW                                               |
 | `docs/security.md`                   | What the agents may do, what can go wrong, and how this setup limits it                                        |
-| `docs/setup.md`                      | Setup on a new machine, backup and restore, what a copy cannot restore, optional second machines               |
+| `docs/skills.md`                     | The skills the agents use: role, step, what each gives, source, needed or optional                             |
+| `docs/setup.md`                      | Setup on a new machine, skills to install, backup and restore, what a copy cannot restore, optional second machines               |
 | `templates/souls/`                   | Soul files for the planner, deployer, reviewer and security reviewer, with placeholders                        |
 | `templates/CLAUDE.local.template.md` | A project's local rules: the facts the workflow needs                                                          |
 | `templates/MEMORY.md`                | An empty memory file for a new bot                                                                             |

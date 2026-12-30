@@ -8,6 +8,8 @@ This file holds no project facts. A project uses it like this:
 
 Every machine that runs an agent needs the same kit in `~/.claude/orca-kit/`.
 
+Skills are named at the step that uses them; the list is in the kit's `docs/skills.md`, the install steps in `docs/setup.md`. A skill that is not installed is not an error: do the step by hand.
+
 ## Who does what
 
 | Actor       | What it is in Orca                                                                   | Does                                                                                                                                  | Never does                                                                                |
@@ -94,16 +96,18 @@ All talk can happen in one Orca bot group, the **room**. The board stays the onl
 
 ## Planner steps
 
-1. **Ask first.** Start each new item with a questioning round (optional skills: `grilling`, then `domain-modeling`; see the kit's `docs/setup.md`). Ask the questions that do not depend on each other in one round, each with a recommendation worded so "yes" accepts it. Finding facts is the planner's job, not the owner's.
+1. **Ask first.** Start each new item with a questioning round: call `mattpocock-skills:grilling`, then `mattpocock-skills:domain-modeling` (terms and decisions). Ask the questions that do not depend on each other in one round, each with a recommendation worded so "yes" accepts it. Finding facts is the planner's job, not the owner's.
 2. **Issue.** Each item starts as an issue on the board. Before starting a lead, check the item is not already fixed on the main branch (`git log --oneline origin/<main> --grep "#<n>"`).
-3. **Design, by the lead.** Start one lead with the questions, the answers and the issue. The lead writes a design note (`YYYY-MM-DD-<slug>-design.md` in the plan notes folder) and builds nothing. The owner approves it.
-4. **Plan, by the lead.** The lead writes the plan in the format below, commits it and pushes it.
+3. **Design, by the lead.** Start one lead with the questions, the answers and the issue, and tell it by name to call `superpowers:brainstorming`. The lead writes a design note (`YYYY-MM-DD-<slug>-design.md` in the plan notes folder, whatever path the skill suggests) and builds nothing. The owner approves it.
+4. **Plan, by the lead.** Tell the lead by name to call `superpowers:writing-plans`. It writes the plan in the format below (not the skill's own format), commits it and pushes it.
 5. **Review.** A big plan gets one review from a fresh read-only reviewer on a strong model. Give it the plan path and `CLAUDE.md`, not your opinion. The plan states its number of rounds (default 2). Open findings after the last round go to the owner as a decision.
 6. **Security review.** Choose one policy and write it in the project facts:
    - **Always for risky items:** every item that touches auth, access, SQL, migrations, secrets, published ports, firewall rules, sudoers, Dockerfiles, deploy scripts or CI gets a security review on the plan and on the branch before the merge.
    - **On ask:** only when the owner asks for it on that item.
+
+   The security reviewer uses `agent-skills:security-and-hardening` for the review.
 7. **Approval names a commit.** The owner approves the plan's commit sha. Before writing code, the lead checks the plan is unchanged (`git diff --quiet <approved sha> HEAD -- <plan path>`). If it changed, the owner approves again.
-8. **Build.** The lead builds tests first, runs every gate step it can locally, and asks for a gate.
+8. **Build.** Tell the lead by name to call `superpowers:test-driven-development`. The lead builds tests first, runs every gate step it can locally, and asks for a gate.
 9. **Gate.** `planner` sends `deployer` a HANDOFF with a pushed commit.
 10. **Gate failed.** A GATE FAILED goes back to the lead as a fix. The planner never fixes code.
 11. **Two failed fixes, then stop.** After two failed fixes for the same failure, or two failed full gates on the same batch for any cause, do not try a third. Put it on the item for the owner: what was tried, why each failed, and whether the approach should change.
@@ -116,7 +120,7 @@ An item is **big** if it changes access or security, more than one service or mo
 ## Lead and implementer steps
 
 1. Read the plan, then `CLAUDE.md`, then the files the plan names. A wrong fact or an unclear step: ask the planner and stop. If `CLAUDE.local.md` is missing in your worktree, ask the planner and stop.
-2. Tests first. Show the failing run in DONE. A test never pins a fixed "now": it takes time from the clock the code uses, or it passes the time in.
+2. Tests first (`superpowers:test-driven-development`). Show the failing run in DONE. A test never pins a fixed "now": it takes time from the clock the code uses, or it passes the time in.
 3. Work in the worktree Orca gave you. Commit step by step. Rebase onto the main branch before the merge.
 4. Run the project's quick checks and commit guards. Stage only the plan's files. Commits name the issue.
 5. Update the docs the change touches.
@@ -134,7 +138,7 @@ An item is **big** if it changes access or security, more than one service or mo
 
 ## Debugging
 
-Anything that broke is debugged with a method (optional skill: `debugging-and-error-recovery`; see the kit's `docs/setup.md`) before a fix is proposed. Name the cause, make the fix the smallest one, and say how to confirm it.
+Anything that broke is debugged with a method before a fix is proposed: `agent-skills:debugging-and-error-recovery` for the planner and the deployer, `superpowers:systematic-debugging` for the lead. Name the cause, make the fix the smallest one, and say how to confirm it.
 
 | Actor    | Uses it for                                                | Limit                                                     |
 | -------- | ---------------------------------------------------------- | --------------------------------------------------------- |
@@ -168,7 +172,7 @@ Names as in Orca 1.4.326; they may differ in other versions.
 | Bot, Look around          | Off, or once a day                                                                                 |
 | Bot, Memory upkeep        | On. Read the nightly change. No secrets, no host addresses                                         |
 | Connectors                | Off until the owner decides. Event rules ignore "Who can ask"                                      |
-| Skills                    | `orca skills install --skill orca-cli --skill orchestration`                                       |
+| Skills                    | `orca skills install --skill orca-cli --skill orchestration`; the plugins in the kit's `docs/skills.md` |
 
 ## Plan format
 
