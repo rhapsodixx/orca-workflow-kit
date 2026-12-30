@@ -1,0 +1,41 @@
+# Secrets and local settings
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+id_rsa*
+id_ed25519*
+*.kdbx
+CLAUDE.local.md
+.claude/settings.local.json
+
+# Orca's own files and app data
+linear-tokens/
+*-tokens/
+*-workspaces.json
+
+# Data that must not leave the machine
+*.sql.gz
+*.dump
+*.sqlite
+*.db
+*.csv
+*.log
+*.out
+
+# Images and terminal captures (may show real data)
+*.png
+*.jpg
+*.jpeg
+*.gif
+*.webp
+*.mov
+*.mp4
+
+# System and editor files
+.DS_Store
+*.swp
+*~

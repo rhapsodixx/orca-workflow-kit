@@ -1,0 +1,17 @@
+#!/usr/bin/env bash
+# Blocks a commit when gitleaks finds a secret in the staged change, or cannot run.
+# Install: see docs/security.md, "The pre-commit hook".
+set -euo pipefail
+
+if ! command -v gitleaks >/dev/null 2>&1; then
+  echo "pre-commit: gitleaks not found. Install it, then commit again. If it is installed, the app that runs git cannot see it on its PATH." >&2
+  exit 1
+fi
+
+rc=0
+gitleaks git --pre-commit --staged --redact --no-banner --exit-code 3 . || rc=$?
+case $rc in
+  0) ;;
+  3) echo "pre-commit: gitleaks found a possible secret. Remove it from the staged files." >&2; exit 1 ;;
+  *) echo "pre-commit: gitleaks failed to run (exit $rc). Check its version (v8.19 or later) and try again." >&2; exit 1 ;;
+esac
